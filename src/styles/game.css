@@ -1,0 +1,282 @@
+/* Свой CSS — только игровая сцена и анимации; остальное — Bootstrap. */
+
+.game-scene {
+  position: relative;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: linear-gradient(180deg, #bfe3ff 0%, #e8f4ff 52%, #f6efe2 52%, #efe3cf 100%);
+}
+
+.game-scene__sign {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.9rem 1.1rem;
+  background: rgba(255, 255, 255, 0.86);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(4px);
+}
+
+.game-scene__title {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.game-scene__awning {
+  height: 26px;
+  background: repeating-linear-gradient(
+    90deg,
+    #d64545 0 26px,
+    #ffffff 26px 52px
+  );
+  border-bottom: 4px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+}
+
+.game-scene__body {
+  padding: 1rem 1rem 0.75rem;
+}
+
+.game-scene__shelves {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 0.65rem;
+}
+
+.product-tile {
+  position: relative;
+  padding: 0.55rem 0.65rem;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.product-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(15, 23, 42, 0.12);
+}
+
+.product-tile--empty {
+  opacity: 0.55;
+  filter: grayscale(0.45);
+}
+
+.product-tile__emoji {
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+.product-tile__name {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.product-tile__qty {
+  font-size: 0.78rem;
+}
+
+.game-scene__counter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed rgba(15, 23, 42, 0.18);
+}
+
+.customer-queue {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.35rem;
+  min-height: 2.2rem;
+}
+
+.customer {
+  display: inline-block;
+  font-size: 1.55rem;
+  line-height: 1;
+  animation: customer-bob 2.4s ease-in-out infinite;
+}
+
+.customer:nth-child(2) {
+  animation-delay: 0.25s;
+}
+.customer:nth-child(3) {
+  animation-delay: 0.5s;
+}
+.customer:nth-child(4) {
+  animation-delay: 0.75s;
+}
+.customer:nth-child(5) {
+  animation-delay: 1s;
+}
+.customer:nth-child(6) {
+  animation-delay: 1.25s;
+}
+
+@keyframes customer-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.game-nav .nav-link {
+  white-space: nowrap;
+}
+
+.kpi-card {
+  border: 0;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+}
+
+.kpi-card .kpi-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.kpi-card .kpi-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.game-scene__stock-bar {
+  min-width: 160px;
+}
+
+.adaptation-bar {
+  height: 1.1rem;
+  min-width: 140px;
+  font-size: 0.72rem;
+}
+
+.adaptation-bar .progress-bar {
+  font-size: 0.72rem;
+}
+
+/* Полировка: появление вкладок, отклик карточек и нижняя навигация на мобильных. */
+.tab-panel {
+  animation: tab-panel-in 0.24s ease both;
+}
+
+.app-content {
+  padding-bottom: 3rem;
+}
+
+.game-scene {
+  animation: scene-in 0.32s ease both;
+}
+
+.kpi-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.12);
+}
+
+.game-nav-bottom {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1030;
+  display: flex;
+  gap: 0.15rem;
+  padding: 0.3rem 0.35rem calc(0.3rem + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.97);
+  border-top: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.12);
+  backdrop-filter: blur(8px);
+}
+
+.game-nav-bottom .nav-item {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.game-nav-bottom .nav-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  padding: 0.3rem 0.1rem;
+  color: #6c757d;
+  font-size: 0.65rem;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+  border-radius: 0.6rem;
+}
+
+.game-nav-bottom .nav-link .nav-icon {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.game-nav-bottom .nav-link.active {
+  color: #0d6efd;
+  font-weight: 600;
+  background: rgba(13, 110, 253, 0.1);
+}
+
+@keyframes tab-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes scene-in {
+  from {
+    opacity: 0;
+    transform: scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .app-content {
+    padding-bottom: 5.5rem;
+  }
+
+  .navbar-brand {
+    font-size: 1rem;
+  }
+
+  /* Уведомления не перекрывают нижнюю навигацию. */
+  .toast-container {
+    bottom: 4.75rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .customer,
+  .product-tile,
+  .tab-panel,
+  .game-scene,
+  .kpi-card {
+    animation: none !important;
+    transition: none !important;
+  }
+}
